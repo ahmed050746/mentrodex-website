@@ -22,14 +22,14 @@ export default function HomeLegacyMarkup() {
                 <a className="m-logo" href="/" aria-label="Mentrodex home">
                   <span className="m-logo__brand m-logo__brand--hero">
                     <SiteBrand
-                      height={34}
+                      height={44}
                       src={SITE_LOGO_HERO}
                       lockup={false}
                     />
                   </span>
                   <span className="m-logo__brand m-logo__brand--scrolled">
                     <SiteBrand
-                      height={34}
+                      height={44}
                       src={SITE_LOGO_HEADER}
                       lockup={false}
                     />

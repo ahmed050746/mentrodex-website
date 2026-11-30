@@ -57,8 +57,9 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
-    icon: SITE_LOGO_MARK,
-    apple: SITE_LOGO_MARK,
+    icon: [{ url: SITE_LOGO_MARK, type: "image/png" }],
+    shortcut: SITE_LOGO_MARK,
+    apple: [{ url: SITE_LOGO_MARK, type: "image/png" }],
   },
   verification: {
     google:

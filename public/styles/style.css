@@ -6334,7 +6334,12 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
 }
 
 #layout-mobile .m-header:not(.is-past-hero):not(.is-scrolled) .m-logo__brand--hero .site-brand__img--full {
-  max-width: min(210px, 55vw);
+  max-width: min(280px, 76vw);
+}
+
+#layout-mobile .m-header.is-past-hero .m-logo__brand--scrolled .site-brand__img--full,
+#layout-mobile .m-header.is-scrolled .m-logo__brand--scrolled .site-brand__img--full {
+  max-width: min(280px, 76vw);
 }
 
 /* Desktop fallback header: same hero / scrolled logos as mobile */
