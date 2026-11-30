@@ -1,6 +1,13 @@
 "use client";
 
-import { FormEvent, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  FormEvent,
+  useCallback,
+  useEffect,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import type { ModuleWithLessonsDto } from "@/lib/portal/adminSerialize";
 import styles from "./admin-courses.module.css";
 
@@ -40,6 +47,8 @@ export function CurriculumTab({
     sort_order: 0,
     is_published: false,
   });
+
+  const [openModules, setOpenModules] = useState<Set<string>>(() => new Set());
 
   const [editingLessonId, setEditingLessonId] = useState<string | null>(null);
   const [lessonEditForm, setLessonEditForm] = useState({
@@ -135,6 +144,7 @@ export function CurriculumTab({
   }
 
   function openLessonDraft(moduleId: string) {
+    ensureModuleOpen(moduleId);
     setLessonDraftModuleId(moduleId);
     const mod = modules.find((m) => m.id === moduleId);
     setLessonForm({
@@ -179,6 +189,7 @@ export function CurriculumTab({
   function startEditLesson(mod: ModuleWithLessonsDto, lessonId: string) {
     const lesson = mod.lessons.find((l) => l.id === lessonId);
     if (!lesson) return;
+    ensureModuleOpen(mod.id);
     setEditingLessonId(lesson.id);
     setLessonEditForm({
       title: lesson.title,
@@ -239,6 +250,35 @@ export function CurriculumTab({
       pushToast("Network error.", "error");
     }
   }
+
+  useEffect(() => {
+    setOpenModules((prev) => {
+      const next = new Set(
+        [...prev].filter((id) => modules.some((m) => m.id === id)),
+      );
+      if (next.size > 0) return next;
+      if (modules[0]) return new Set([modules[0].id]);
+      return new Set();
+    });
+  }, [modules]);
+
+  const toggleModule = useCallback((moduleId: string) => {
+    setOpenModules((prev) => {
+      const next = new Set(prev);
+      if (next.has(moduleId)) next.delete(moduleId);
+      else next.add(moduleId);
+      return next;
+    });
+  }, []);
+
+  const ensureModuleOpen = useCallback((moduleId: string) => {
+    setOpenModules((prev) => {
+      if (prev.has(moduleId)) return prev;
+      const next = new Set(prev);
+      next.add(moduleId);
+      return next;
+    });
+  }, []);
 
   async function nudgeSort(
     kind: "module" | "lesson",
@@ -301,51 +341,99 @@ export function CurriculumTab({
         </div>
       ) : null}
 
-      {modules.map((mod) => (
-        <article key={mod.id} className={styles.card}>
-          <ModuleCardHead mod={mod} />
-          <RowActions
-            onEdit={() => startEditModule(mod)}
-            onDelete={() => void deleteModule(mod)}
-            onUp={() => void nudgeSort("module", mod.id, -1, mod.sort_order)}
-            onDown={() => void nudgeSort("module", mod.id, 1, mod.sort_order)}
-            onAddLesson={() => openLessonDraft(mod.id)}
-          />
-          <div className={styles.lessonList}>
-            {mod.lessons.length === 0 ? (
-              <p className={styles.muted}>No lessons in this module.</p>
-            ) : null}
-            {mod.lessons.map((lesson) => (
-              <div key={lesson.id} className={styles.lessonItem}>
-                <div>
-                  <strong>{lesson.title}</strong>
-                  <div className={styles.lessonMeta}>
-                    Bunny: {lesson.bunny_ref} · Order: {lesson.sort_order}
-                  </div>
+      <ol className={styles.moduleAccordionList}>
+        {modules.map((mod) => {
+          const isOpen = openModules.has(mod.id);
+          const panelId = `admin-module-${mod.id}`;
+          const triggerId = `admin-module-trigger-${mod.id}`;
+          return (
+            <li key={mod.id} className={styles.moduleAccordionItem}>
+              <div className={styles.moduleAccordionTop}>
+                <button
+                  type="button"
+                  id={triggerId}
+                  className={styles.moduleAccordionTrigger}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggleModule(mod.id)}
+                >
+                  <span className={styles.moduleAccordionTriggerMain}>
+                    <span className={styles.moduleTitle}>{mod.title}</span>
+                    <span className={styles.moduleAccordionMeta}>
+                      Order {mod.sort_order} · {mod.lessons.length} lesson(s)
+                    </span>
+                  </span>
                   <span
                     className={`${styles.badge} ${
-                      lesson.is_published ? styles.badgePublished : styles.badgeDraft
+                      mod.is_published ? styles.badgePublished : styles.badgeDraft
                     }`}
                   >
-                    {lesson.is_published ? "Published" : "Draft"}
+                    {mod.is_published ? "Published" : "Draft"}
                   </span>
-                </div>
-                <RowActions
-                  compact
-                  onEdit={() => startEditLesson(mod, lesson.id)}
-                  onDelete={() => void deleteLesson(lesson.id, lesson.title)}
-                  onUp={() =>
-                    void nudgeSort("lesson", lesson.id, -1, lesson.sort_order)
-                  }
-                  onDown={() =>
-                    void nudgeSort("lesson", lesson.id, 1, lesson.sort_order)
-                  }
-                />
+                  <span
+                    className={
+                      isOpen
+                        ? styles.moduleAccordionChevronOpen
+                        : styles.moduleAccordionChevron
+                    }
+                    aria-hidden
+                  />
+                </button>
               </div>
-            ))}
-          </div>
-        </article>
-      ))}
+              <RowActions
+                onEdit={() => startEditModule(mod)}
+                onDelete={() => void deleteModule(mod)}
+                onUp={() => void nudgeSort("module", mod.id, -1, mod.sort_order)}
+                onDown={() => void nudgeSort("module", mod.id, 1, mod.sort_order)}
+                onAddLesson={() => openLessonDraft(mod.id)}
+              />
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                className={styles.moduleAccordionPanel}
+                hidden={!isOpen}
+              >
+                <div className={styles.lessonList}>
+                  {mod.lessons.length === 0 ? (
+                    <p className={styles.muted}>No lessons in this module.</p>
+                  ) : null}
+                  {mod.lessons.map((lesson) => (
+                    <div key={lesson.id} className={styles.lessonItem}>
+                      <div>
+                        <strong>{lesson.title}</strong>
+                        <div className={styles.lessonMeta}>
+                          Bunny: {lesson.bunny_ref} · Order: {lesson.sort_order}
+                        </div>
+                        <span
+                          className={`${styles.badge} ${
+                            lesson.is_published
+                              ? styles.badgePublished
+                              : styles.badgeDraft
+                          }`}
+                        >
+                          {lesson.is_published ? "Published" : "Draft"}
+                        </span>
+                      </div>
+                      <RowActions
+                        compact
+                        onEdit={() => startEditLesson(mod, lesson.id)}
+                        onDelete={() => void deleteLesson(lesson.id, lesson.title)}
+                        onUp={() =>
+                          void nudgeSort("lesson", lesson.id, -1, lesson.sort_order)
+                        }
+                        onDown={() =>
+                          void nudgeSort("lesson", lesson.id, 1, lesson.sort_order)
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
 
       {editingModuleId ? (
         <Modal title="Edit module" onClose={() => setEditingModuleId(null)}>
@@ -390,42 +478,6 @@ function TitleField({
     <div className={styles.field}>
       <label>{label}</label>
       <input value={value} onChange={(e) => onChange(e.target.value)} required />
-    </div>
-  );
-}
-
-function ModuleCardHead({ mod }: { mod: ModuleWithLessonsDto }) {
-  return (
-    <CardHead
-      title={mod.title}
-      published={mod.is_published}
-      meta={`Order ${mod.sort_order} · ${mod.lessons.length} lesson(s)`}
-    />
-  );
-}
-
-function CardHead({
-  title,
-  published,
-  meta,
-}: {
-  title: string;
-  published: boolean;
-  meta: string;
-}) {
-  return (
-    <div className={styles.cardHead}>
-      <div>
-        <h2 className={styles.moduleTitle}>{title}</h2>
-        <p className={styles.muted}>{meta}</p>
-      </div>
-      <span
-        className={`${styles.badge} ${
-          published ? styles.badgePublished : styles.badgeDraft
-        }`}
-      >
-        {published ? "Published" : "Draft"}
-      </span>
     </div>
   );
 }

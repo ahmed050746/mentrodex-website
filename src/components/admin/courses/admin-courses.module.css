@@ -300,6 +300,95 @@
   gap: 0.35rem;
 }
 
+.moduleAccordionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.moduleAccordionItem {
+  background: #fff;
+  border: 1px solid #e0e3e7;
+  border-radius: 12px;
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.moduleAccordionItem .rowActions {
+  padding: 0 1rem 0.75rem;
+}
+
+.moduleAccordionTop {
+  border-bottom: 1px solid transparent;
+}
+
+.moduleAccordionItem:has(.moduleAccordionPanel:not([hidden])) .moduleAccordionTop {
+  border-bottom-color: #eef0f2;
+}
+
+.moduleAccordionTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.moduleAccordionTrigger:hover {
+  background: #f8f9fa;
+}
+
+.moduleAccordionTrigger:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+}
+
+.moduleAccordionTriggerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.moduleAccordionMeta {
+  font-size: 0.82rem;
+  color: #5f6368;
+}
+
+.moduleAccordionChevron,
+.moduleAccordionChevronOpen {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid #5f6368;
+  border-bottom: 2px solid #5f6368;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+
+.moduleAccordionChevronOpen {
+  transform: rotate(45deg);
+}
+
+.moduleAccordionPanel {
+  padding: 0 1rem 1rem;
+}
+
+.moduleAccordionPanel .lessonList {
+  margin-top: 0;
+  padding-top: 0.75rem;
+  border-top: none;
+}
+
 .lessonList {
   display: flex;
   flex-direction: column;
