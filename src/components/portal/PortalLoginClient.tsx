@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { PortalLoginFallback } from "./PortalLoginFallback";
 import styles from "./portal.module.css";
@@ -18,6 +19,13 @@ function safeRedirectPath(path: unknown): string | null {
   return path;
 }
 
+function redirectStatusMessage(dest: string): string {
+  if (dest.startsWith("/portal/lesson/")) {
+    return "Redirecting to your lesson…";
+  }
+  return "Redirecting…";
+}
+
 function useIsClient() {
   return useSyncExternalStore(
     () => () => {},
@@ -27,6 +35,7 @@ function useIsClient() {
 }
 
 export function PortalLoginClient() {
+  const router = useRouter();
   const mounted = useIsClient();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -42,13 +51,13 @@ export function PortalLoginClient() {
     const pw = password;
     if (!id || !pw) {
       setError("Enter your email or phone and password.");
-      setStatusLine("Ready — enter email/phone and password.");
+      setStatusLine(null);
       return;
     }
 
     inFlightRef.current = true;
     setError(null);
-    setStatusLine("Submitting… calling POST /api/portal/login");
+    setStatusLine("Signing in…");
     setLoading(true);
 
     let navigating = false;
@@ -64,48 +73,47 @@ export function PortalLoginClient() {
       try {
         json = (await res.json()) as LoginResponse;
       } catch {
-        const msg = res.ok
-          ? "Sign in failed — server returned invalid JSON."
-          : `Sign in failed (HTTP ${res.status}).`;
-        setError(msg);
-        setStatusLine(`API status: ${res.status} — invalid JSON body`);
+        setError("We couldn't complete sign-in. Please try again.");
+        setStatusLine(null);
         return;
       }
 
       if (!res.ok) {
-        const msg = json.error ?? `Sign in failed (HTTP ${res.status}).`;
+        const msg =
+          json.error ??
+          "Invalid credentials or inactive account. Check your details and try again.";
         setError(msg);
-        setStatusLine(`API status: ${res.status} — ${msg}`);
+        setStatusLine(null);
         return;
       }
 
       if (json.ok !== true) {
-        const msg = json.error ?? "Sign in failed — unexpected server response.";
-        setError(msg);
-        setStatusLine(`API status: ${res.status} — ok was not true`);
+        setError(
+          json.error ?? "We couldn't complete sign-in. Please try again.",
+        );
+        setStatusLine(null);
         return;
       }
 
       const dest = safeRedirectPath(json.redirectTo);
       if (!dest) {
-        const msg = "Sign-in succeeded but the server did not return a redirect URL.";
-        setError(msg);
-        setStatusLine(`API status: ${res.status} — missing redirectTo`);
+        setError("Sign-in worked, but we couldn't open your course. Please try again.");
+        setStatusLine(null);
         return;
       }
 
-      setStatusLine(`API status: ${res.status} — redirecting to ${dest}`);
+      setStatusLine(redirectStatusMessage(dest));
       navigating = true;
-      if (dest === window.location.pathname) {
-        window.location.reload();
+      if (typeof window !== "undefined" && dest === window.location.pathname) {
+        router.refresh();
       } else {
-        window.location.replace(dest);
+        router.replace(dest);
+        router.refresh();
       }
       return;
     } catch {
-      const msg = "Network error. Check your connection and try again.";
-      setError(msg);
-      setStatusLine(msg);
+      setError("Network error. Check your connection and try again.");
+      setStatusLine(null);
     } finally {
       inFlightRef.current = false;
       if (!navigating) {
