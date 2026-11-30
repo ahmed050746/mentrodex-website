@@ -2,16 +2,20 @@ import { hasSupabaseConfig } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
+/** Uptime probes should get 200 when the app is live; DB issues are reported in the body only. */
 export async function GET() {
+  const body: Record<string, string | boolean> = {
+    ok: true,
+    service: "mentrodex-website",
+  };
+
   if (!hasSupabaseConfig()) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "Supabase env not configured. Add URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or ANON_KEY) to .env.local.",
-      },
-      { status: 503 },
-    );
+    return NextResponse.json({
+      ...body,
+      supabase: "not_configured",
+      note:
+        "Add URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or ANON_KEY) for DB checks.",
+    });
   }
 
   try {
@@ -26,20 +30,28 @@ export async function GET() {
         error.code === "PGRST205"
       ) {
         return NextResponse.json({
-          ok: true,
+          ...body,
           supabase: "connected",
-          note: "orders table not found yet — run supabase/migrations/003_orders.sql",
+          db: "orders_missing",
+          note: "Run supabase/migrations/003_orders.sql",
         });
       }
-      return NextResponse.json(
-        { ok: false, error: error.message },
-        { status: 500 },
-      );
+      return NextResponse.json({
+        ...body,
+        supabase: "degraded",
+        db: "error",
+        dbError: error.message,
+      });
     }
 
-    return NextResponse.json({ ok: true, supabase: "connected" });
+    return NextResponse.json({ ...body, supabase: "connected", db: "ok" });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";
-    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+    return NextResponse.json({
+      ...body,
+      supabase: "degraded",
+      db: "error",
+      dbError: message,
+    });
   }
 }
