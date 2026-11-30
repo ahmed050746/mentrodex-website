@@ -3652,9 +3652,11 @@ button[type="submit"]:disabled {
 }
 
 #layout-mobile .m-header:not(.is-past-hero):not(.is-scrolled) .nav-login {
-  min-height: 38px;
+  min-height: var(--m-header-control-h, 40px);
+  height: var(--m-header-control-h, 40px);
   font-size: 13px;
   border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .nav-enroll {
@@ -6204,6 +6206,7 @@ button[type="submit"]:disabled {
 
 #layout-mobile .m-header,
 html.page-v2 #layout-mobile .m-header {
+  --m-header-control-h: 40px;
   position: fixed;
   top: 0;
   left: 0;
@@ -6381,8 +6384,8 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
 
 #layout-mobile .m-header.is-past-hero .nav-login,
 #layout-mobile .m-header.is-scrolled .nav-login {
-  min-height: 40px;
-  height: 40px;
+  min-height: var(--m-header-control-h);
+  height: var(--m-header-control-h);
   padding: 0 12px;
   font-size: 13px;
   font-weight: 700;
@@ -6403,8 +6406,8 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
 
 #layout-mobile .m-header.is-past-hero .nav-enroll,
 #layout-mobile .m-header.is-scrolled .nav-enroll {
-  min-height: 40px;
-  height: 40px;
+  min-height: var(--m-header-control-h);
+  height: var(--m-header-control-h);
   padding: 0 13px;
   font-size: 13px;
   font-weight: 800;

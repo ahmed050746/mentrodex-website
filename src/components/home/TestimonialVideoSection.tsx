@@ -118,6 +118,7 @@ export function TestimonialVideoSection({ layout }: Props) {
                     className="testi-vswitch__iframe testi-vswitch__inline-poster"
                     loading="lazy"
                     decoding="async"
+                    fetchPriority="low"
                   />
                 ) : (
                   <span

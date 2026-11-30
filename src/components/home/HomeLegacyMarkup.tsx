@@ -2,9 +2,24 @@
 import { SiteBrand } from "@/components/SiteBrand";
 import { DesktopHeroFallbackPhoto } from "@/components/home/DesktopHeroFallbackPhoto";
 import { SITE_LOGO_HEADER, SITE_LOGO_HERO } from "@/lib/site-seo";
+import dynamic from "next/dynamic";
 import { LayoutGatedClient } from "@/components/LayoutGatedClient";
-import { LectureVideoSection } from "@/components/home/LectureVideoSection";
-import { TestimonialVideoSection } from "@/components/home/TestimonialVideoSection";
+
+const TestimonialVideoSection = dynamic(
+  () =>
+    import("@/components/home/TestimonialVideoSection").then(
+      (mod) => mod.TestimonialVideoSection,
+    ),
+  { ssr: true },
+);
+
+const LectureVideoSection = dynamic(
+  () =>
+    import("@/components/home/LectureVideoSection").then(
+      (mod) => mod.LectureVideoSection,
+    ),
+  { ssr: true },
+);
 
 export default function HomeLegacyMarkup() {
   return (
@@ -22,14 +37,14 @@ export default function HomeLegacyMarkup() {
                 <a className="m-logo" href="/" aria-label="Mentrodex home">
                   <span className="m-logo__brand m-logo__brand--hero">
                     <SiteBrand
-                      height={44}
+                      height={40}
                       src={SITE_LOGO_HERO}
                       lockup={false}
                     />
                   </span>
                   <span className="m-logo__brand m-logo__brand--scrolled">
                     <SiteBrand
-                      height={44}
+                      height={40}
                       src={SITE_LOGO_HEADER}
                       lockup={false}
                     />
@@ -55,7 +70,7 @@ export default function HomeLegacyMarkup() {
                     alt="MD Ahmed Ali"
                     width={390}
                     height={260}
-                    decoding="sync"
+                    decoding="async"
                     fetchPriority="high"
                     style={{ aspectRatio: "390 / 260" }}
                   />
