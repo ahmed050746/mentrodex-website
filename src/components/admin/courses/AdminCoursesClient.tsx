@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   FormEvent,
   useCallback,
@@ -64,7 +65,6 @@ export function AdminCoursesClient() {
       setAuthed((a) => (a === null ? false : a));
     } finally {
       setModulesLoading(false);
-      setAuthed((a) => (a === null ? false : a));
     }
   }, []);
 
@@ -154,24 +154,62 @@ export function AdminCoursesClient() {
   return (
     <div className={styles.wrap}>
       <header className={styles.header}>
-        <Wordmark />
-        <div>
+        <div className={styles.headerTop}>
+          <Wordmark />
           {authed ? (
             <div className={styles.rowActions}>
-              <a className={styles.btnGhost} href="/admin/orders">
-                Orders
-              </a>
+              <button
+                type="button"
+                className={styles.btnGhost}
+                onClick={() =>
+                  void (tab === "curriculum"
+                    ? loadModules()
+                    : loadStudents(studentSearch))
+                }
+              >
+                Refresh
+              </button>
               <button type="button" className={styles.btn} onClick={() => void onLogout()}>
                 Log out
               </button>
             </div>
           ) : null}
         </div>
+        {authed ? (
+          <div className={styles.headerNav}>
+            <nav className={styles.primaryNav} aria-label="Course admin">
+              <Link className={`${styles.tab} ${styles.navLink}`} href="/admin/orders" prefetch>
+                Orders
+              </Link>
+              <div className={styles.tabList} role="tablist" aria-label="Sections">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "curriculum"}
+                  className={tab === "curriculum" ? styles.tabActive : styles.tab}
+                  onClick={() => setTab("curriculum")}
+                >
+                  Curriculum
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "students"}
+                  className={tab === "students" ? styles.tabActive : styles.tab}
+                  onClick={() => setTab("students")}
+                >
+                  Students
+                </button>
+              </div>
+            </nav>
+          </div>
+        ) : null}
       </header>
 
-      {authed === false || authed === null ? (
+      {authed === null ? (
+        <p className={styles.sessionCheck}>Checking session…</p>
+      ) : authed === false ? (
         <LoginCard
-          authed={authed}
           loginError={loginError}
           password={password}
           loginLoading={loginLoading}
@@ -180,40 +218,6 @@ export function AdminCoursesClient() {
         />
       ) : (
         <>
-          <div className={styles.toolbar}>
-            <div className={styles.tabs} role="tablist" aria-label="Course admin">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === "curriculum"}
-                className={tab === "curriculum" ? styles.tabActive : styles.tab}
-                onClick={() => setTab("curriculum")}
-              >
-                Curriculum
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === "students"}
-                className={tab === "students" ? styles.tabActive : styles.tab}
-                onClick={() => setTab("students")}
-              >
-                Students
-              </button>
-            </div>
-            <button
-              type="button"
-              className={styles.btnGhost}
-              onClick={() =>
-                void (tab === "curriculum"
-                  ? loadModules()
-                  : loadStudents(studentSearch))
-              }
-            >
-              Refresh
-            </button>
-          </div>
-
           {tab === "curriculum" ? (
             <CurriculumTab
               modules={modules}
@@ -253,14 +257,12 @@ function Wordmark() {
 }
 
 function LoginCard({
-  authed,
   loginError,
   password,
   loginLoading,
   onPassword,
   onLogin,
 }: {
-  authed: boolean | null;
   loginError: string | null;
   password: string;
   loginLoading: boolean;
@@ -270,10 +272,7 @@ function LoginCard({
   return (
     <div className={styles.loginCard}>
       <h1>Admin sign in</h1>
-      <p className={styles.muted}>
-        Same password as Orders admin.
-        {authed === null ? " Checking session…" : ""}
-      </p>
+      <p className={styles.muted}>Same password as Orders admin.</p>
       {loginError ? <p className={styles.error}>{loginError}</p> : null}
       <form onSubmit={onLogin}>
         <div className={styles.field}>

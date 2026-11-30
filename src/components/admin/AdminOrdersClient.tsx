@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import type { AdminOrderRow } from "@/lib/adminOrdersTypes";
 import { adminOrderScreenshotSrc } from "@/lib/paymentScreenshots";
@@ -66,7 +67,7 @@ export function AdminOrdersClient() {
 
   const [orders, setOrders] = useState<AdminOrderRow[]>([]);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [actionOrderId, setActionOrderId] = useState<string | null>(null);
@@ -90,12 +91,16 @@ export function AdminOrdersClient() {
       };
       if (!res.ok || !json.ok) {
         setFetchError(json.error ?? "Could not load orders.");
+        if (res.status !== 401) {
+          setAuthed(true);
+        }
         return;
       }
       setAuthed(true);
       setOrders(json.orders ?? []);
     } catch {
       setFetchError("Network error while loading orders.");
+      setAuthed(true);
     } finally {
       setLoading(false);
     }
@@ -229,10 +234,12 @@ export function AdminOrdersClient() {
     }
   }
 
-  if (authed === null && loading) {
+  if (authed === null) {
     return (
       <div className={styles.wrap}>
-        <p className={styles.loading}>Loading…</p>
+        <p className={styles.loading}>
+          {loading ? "Checking session…" : "Loading orders…"}
+        </p>
       </div>
     );
   }
@@ -269,20 +276,28 @@ export function AdminOrdersClient() {
   return (
     <div className={styles.wrap}>
       <header className={styles.header}>
-        <div>
+        <div className={styles.headerMain}>
           <h1 className={styles.title}>Orders</h1>
           <p className={styles.subtitle}>
             Pending: {pendingOrders.length} · Purchase sent:{" "}
             {approvedOrders.length} · Rejected: {rejectedOrders.length}
           </p>
         </div>
-        <button
-          type="button"
-          className={styles.btnGhost}
-          onClick={() => void onLogout()}
-        >
-          Log out
-        </button>
+        <div className={styles.headerActions}>
+          <Link className={styles.headerActionLink} href="/admin/courses" prefetch>
+            <span className={styles.headerActionIcon} aria-hidden="true">
+              ←
+            </span>
+            Courses
+          </Link>
+          <button
+            type="button"
+            className={styles.headerActionBtn}
+            onClick={() => void onLogout()}
+          >
+            Log out
+          </button>
+        </div>
       </header>
 
       <div className={styles.toolbar}>

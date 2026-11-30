@@ -10,10 +10,83 @@
   max-width: 56rem;
   margin: 0 auto 1rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  width: 100%;
+}
+
+.headerNav {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.headerNav .primaryNav {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.primaryNav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: stretch;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.2rem;
+  border-radius: 12px;
+  border: 1px solid #dadce0;
+  background: #e8eaed;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.tabList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.navLink {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: #1a73e8;
+}
+
+.primaryNav .tab,
+.primaryNav .tabActive {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.primaryNav .tab:hover {
+  background: rgba(255, 255, 255, 0.45);
+  color: #1a1d21;
 }
 
 .brand {
@@ -27,6 +100,14 @@
 .subtitle {
   margin: 0.2rem 0 0;
   font-size: 0.85rem;
+  color: #5f6368;
+}
+
+.sessionCheck {
+  max-width: 56rem;
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 0.9rem;
   color: #5f6368;
 }
 
@@ -74,32 +155,15 @@
   resize: vertical;
 }
 
-.toolbar {
-  max-width: 56rem;
-  margin: 0 auto 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.tabs {
-  display: flex;
-  gap: 0.35rem;
-  background: #e8eaed;
-  padding: 0.25rem;
-  border-radius: 10px;
-}
-
 .tab,
 .tabActive {
   border: none;
   cursor: pointer;
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
   background: transparent;
   color: #5f6368;
 }
@@ -107,7 +171,16 @@
 .tabActive {
   background: #fff;
   color: #1a1d21;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 1px 2px rgba(26, 29, 33, 0.08),
+    0 0 0 1px rgba(26, 29, 33, 0.04);
+}
+
+.tab:focus-visible,
+.tabActive:focus-visible,
+.navLink:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 1px;
 }
 
 .panel {
