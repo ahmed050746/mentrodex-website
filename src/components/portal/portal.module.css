@@ -290,18 +290,88 @@
 }
 
 .moduleItem {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.moduleTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.moduleTrigger:hover {
+  background: #f1f5f9;
+}
+
+.moduleTrigger:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: -2px;
+}
+
+.moduleTriggerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .moduleTitle {
-  margin: 0 0 0.25rem;
+  margin: 0;
   font-size: 0.9375rem;
   font-weight: 700;
   color: #1e293b;
+  line-height: 1.3;
+}
+
+.moduleMeta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.moduleChevron,
+.moduleChevronOpen {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid #64748b;
+  border-bottom: 2px solid #64748b;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+  margin-top: -0.15rem;
+}
+
+.moduleChevronOpen {
+  transform: rotate(45deg);
+  margin-top: 0.1rem;
+}
+
+.modulePanel {
+  padding: 0 0.5rem 0.65rem;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.modulePanel[hidden] {
+  display: none;
 }
 
 .moduleDesc {
-  margin: 0 0 0.5rem;
+  margin: 0.5rem 0.25rem 0.35rem;
+  padding: 0 0.25rem;
   font-size: 0.8125rem;
   color: #94a3b8;
   line-height: 1.4;
@@ -401,6 +471,16 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+@media (max-width: 768px) {
+  .courseMain {
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .videoFrame {
+    max-width: 100%;
+  }
 }
 
 .videoError {

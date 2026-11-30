@@ -52,6 +52,7 @@ export function PortalBunnyPlayer({
   onAutoComplete,
 }: Props) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const initialSoundRef = useRef(true);
   const autoCompleteOnceRef = useRef<string | null>(null);
   const onAutoCompleteRef = useRef(onAutoComplete);
   useEffect(() => {
@@ -65,7 +66,7 @@ export function PortalBunnyPlayer({
   const embedSrc = bunnyEmbedUrl(normalized, {
     autoplay: true,
     preload: true,
-    muted: true,
+    muted: false,
   });
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export function PortalBunnyPlayer({
 
   useEffect(() => {
     autoCompleteOnceRef.current = null;
+    initialSoundRef.current = true;
   }, [lessonId, embedSrc]);
 
   useEffect(() => {
@@ -100,6 +102,13 @@ export function PortalBunnyPlayer({
 
     const player = new playerjs.Player(iframe);
     playerjs.addEvent = addEvent;
+
+    const bootstrapSound = () => {
+      if (!initialSoundRef.current) return;
+      initialSoundRef.current = false;
+      player.unmute?.();
+      player.setVolume?.(100);
+    };
 
     const tryAutoComplete = () => {
       if (autoCompleteOnceRef.current === lessonId) return;
@@ -129,12 +138,14 @@ export function PortalBunnyPlayer({
       tryAutoComplete();
     };
 
+    player.on("ready", bootstrapSound);
     player.on("timeupdate", handleTimeUpdate);
     player.on("ended", handleEnded);
 
     return () => {
       window.removeEventListener("message", onMessage);
       if (player.off) {
+        player.off("ready", bootstrapSound);
         player.off("timeupdate", handleTimeUpdate);
         player.off("ended", handleEnded);
       }

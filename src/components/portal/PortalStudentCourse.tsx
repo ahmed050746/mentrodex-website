@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PortalModuleListItem } from "@/lib/portal/courseSnapshot";
 import { PortalBunnyPlayer } from "./PortalBunnyPlayer";
 import { PortalLogoutButton } from "./PortalLogoutButton";
@@ -76,6 +76,46 @@ export function PortalStudentCourse({
   const isActiveComplete = completedIds.has(activeLessonId);
   const { prevId, nextId } = lessonNeighbors(orderedLessonIds, activeLessonId);
 
+  const activeModuleId = useMemo(() => {
+    for (const mod of modules) {
+      if (mod.lessons.some((lesson) => lesson.id === activeLessonId)) {
+        return mod.id;
+      }
+    }
+    return modules[0]?.id ?? null;
+  }, [modules, activeLessonId]);
+
+  const [openModules, setOpenModules] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+    for (const mod of modules) {
+      if (mod.lessons.some((lesson) => lesson.id === activeLessonId)) {
+        initial.add(mod.id);
+        return initial;
+      }
+    }
+    if (modules[0]) initial.add(modules[0].id);
+    return initial;
+  });
+
+  useEffect(() => {
+    if (!activeModuleId) return;
+    setOpenModules((prev) => {
+      if (prev.has(activeModuleId)) return prev;
+      const next = new Set(prev);
+      next.add(activeModuleId);
+      return next;
+    });
+  }, [activeModuleId]);
+
+  const toggleModule = useCallback((moduleId: string) => {
+    setOpenModules((prev) => {
+      const next = new Set(prev);
+      if (next.has(moduleId)) next.delete(moduleId);
+      else next.add(moduleId);
+      return next;
+    });
+  }, []);
+
   const handleAutoComplete = useCallback(() => {
     void markLessonComplete(activeLessonId);
   }, [activeLessonId, markLessonComplete]);
@@ -116,53 +156,91 @@ export function PortalStudentCourse({
         <aside className={styles.courseSidebar} aria-label="Course outline">
           <h2 className={styles.courseSidebarTitle}>Your course</h2>
           <ol className={styles.moduleList}>
-            {modules.map((mod) => (
-              <li key={mod.id} className={styles.moduleItem}>
-                <p className={styles.moduleTitle}>{mod.title}</p>
-                {mod.description ? (
-                  <p className={styles.moduleDesc}>{mod.description}</p>
-                ) : null}
-                <ul className={styles.lessonList}>
-                  {mod.lessons.map((lesson) => {
-                    const done = completedIds.has(lesson.id);
-                    const active = lesson.id === activeLessonId;
-                    const duration = formatDuration(lesson.duration_seconds);
-                    return (
-                      <li key={lesson.id}>
-                        <Link
-                          href={`/portal/lesson/${lesson.id}`}
-                          className={
-                            active
-                              ? `${styles.lessonLink} ${styles.lessonLinkActive}`
-                              : styles.lessonLink
-                          }
-                          aria-current={active ? "page" : undefined}
-                        >
-                          <span
-                            className={
-                              done ? styles.lessonCheckDone : styles.lessonCheck
-                            }
-                            aria-hidden
-                          >
-                            {done ? "✓" : "○"}
-                          </span>
-                          <span className={styles.lessonLinkText}>
-                            <span className={styles.lessonLinkTitle}>
-                              {lesson.title}
-                            </span>
-                            {duration ? (
-                              <span className={styles.lessonDuration}>
-                                {duration}
+            {modules.map((mod) => {
+              const isOpen = openModules.has(mod.id);
+              const completedInModule = mod.lessons.filter((l) =>
+                completedIds.has(l.id),
+              ).length;
+              const panelId = `portal-module-${mod.id}`;
+              const triggerId = `portal-module-trigger-${mod.id}`;
+              return (
+                <li key={mod.id} className={styles.moduleItem}>
+                  <button
+                    type="button"
+                    id={triggerId}
+                    className={styles.moduleTrigger}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleModule(mod.id)}
+                  >
+                    <span className={styles.moduleTriggerMain}>
+                      <span className={styles.moduleTitle}>{mod.title}</span>
+                      <span className={styles.moduleMeta}>
+                        {completedInModule}/{mod.lessons.length} lessons
+                      </span>
+                    </span>
+                    <span
+                      className={
+                        isOpen ? styles.moduleChevronOpen : styles.moduleChevron
+                      }
+                      aria-hidden
+                    />
+                  </button>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    className={styles.modulePanel}
+                    hidden={!isOpen}
+                  >
+                    {mod.description ? (
+                      <p className={styles.moduleDesc}>{mod.description}</p>
+                    ) : null}
+                    <ul className={styles.lessonList}>
+                      {mod.lessons.map((lesson) => {
+                        const done = completedIds.has(lesson.id);
+                        const active = lesson.id === activeLessonId;
+                        const duration = formatDuration(lesson.duration_seconds);
+                        return (
+                          <li key={lesson.id}>
+                            <Link
+                              href={`/portal/lesson/${lesson.id}`}
+                              className={
+                                active
+                                  ? `${styles.lessonLink} ${styles.lessonLinkActive}`
+                                  : styles.lessonLink
+                              }
+                              aria-current={active ? "page" : undefined}
+                            >
+                              <span
+                                className={
+                                  done
+                                    ? styles.lessonCheckDone
+                                    : styles.lessonCheck
+                                }
+                                aria-hidden
+                              >
+                                {done ? "✓" : "○"}
                               </span>
-                            ) : null}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            ))}
+                              <span className={styles.lessonLinkText}>
+                                <span className={styles.lessonLinkTitle}>
+                                  {lesson.title}
+                                </span>
+                                {duration ? (
+                                  <span className={styles.lessonDuration}>
+                                    {duration}
+                                  </span>
+                                ) : null}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </aside>
 
