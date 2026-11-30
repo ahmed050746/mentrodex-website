@@ -40,7 +40,7 @@ export default function HomeLegacyMarkup() {
                     alt="MD Ahmed Ali"
                     width={390}
                     height={260}
-                    decoding="sync"
+                    decoding="async"
                     fetchPriority="high"
                     style={{ aspectRatio: "390 / 260" }}
                   />
