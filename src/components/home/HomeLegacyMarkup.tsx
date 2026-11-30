@@ -377,7 +377,20 @@ export default function HomeLegacyMarkup() {
             <header className="d-header d-header--fallback">
               <div className="d-header__inner">
                 <a className="d-logo" href="/" aria-label="Mentrodex home">
-                  <SiteBrand height={44} lockup={false} />
+                  <span className="d-logo__brand d-logo__brand--hero">
+                    <SiteBrand
+                      height={44}
+                      src={SITE_LOGO_HERO}
+                      lockup={false}
+                    />
+                  </span>
+                  <span className="d-logo__brand d-logo__brand--scrolled">
+                    <SiteBrand
+                      height={44}
+                      src={SITE_LOGO_HEADER}
+                      lockup={false}
+                    />
+                  </span>
                 </a>
                 <div className="d-header__actions">
                   <a href="/portal" className="nav-login d-header__login">

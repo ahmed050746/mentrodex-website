@@ -6337,6 +6337,31 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
   max-width: min(210px, 55vw);
 }
 
+/* Desktop fallback header: same hero / scrolled logos as mobile */
+#layout-desktop .d-logo__brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+#layout-desktop .d-header--fallback:not(.is-past-hero):not(.is-scrolled) .d-logo__brand--scrolled {
+  display: none;
+}
+
+#layout-desktop .d-header--fallback.is-past-hero .d-logo__brand--hero,
+#layout-desktop .d-header--fallback.is-scrolled .d-logo__brand--hero {
+  display: none;
+}
+
+#layout-desktop .d-header--fallback.is-past-hero .d-logo__brand--scrolled,
+#layout-desktop .d-header--fallback.is-scrolled .d-logo__brand--scrolled {
+  display: inline-flex;
+}
+
+#layout-desktop .d-header--fallback .d-logo .site-brand__img--full {
+  max-width: min(240px, 28vw);
+}
+
 #layout-mobile .m-header.is-past-hero .m-logo__text,
 #layout-mobile .m-header.is-scrolled .m-logo__text {
   font-size: 1.0625rem;
