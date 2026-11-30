@@ -41,14 +41,10 @@ export default function HomePage() {
         media="(max-width: 899px)"
       />
       <link
-        rel="preload"
-        as="style"
-        href="/styles/style.css"
-        media="(max-width: 899px)"
+        rel="preconnect"
+        href="https://player.mediadelivery.net"
+        media="(min-width: 900px)"
       />
-      <link rel="preconnect" href="https://player.mediadelivery.net" />
-      <link rel="dns-prefetch" href="https://video.bunnycdn.com" />
-      <link rel="dns-prefetch" href="https://vz-40eaeb89-41e.b-cdn.net" />
       <LegacyStyles page="home" />
       <HomeDeferredStylesheets />
       <HomeCourseJsonLd />

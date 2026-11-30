@@ -8,7 +8,7 @@ type Stylesheet = {
  */
 const homeBlockingStyles: Stylesheet[] = [
   { href: "/styles/design-tokens.css" },
-  { href: "/styles/design-system.css" },
+  { href: "/styles/design-system.css", media: "(min-width: 900px)" },
   { href: "/styles/mobile-critical.css", media: "(max-width: 899px)" },
   { href: "/styles/style.css", media: "(min-width: 900px)" },
   { href: "/styles/desktop-hero-fallback.css", media: "(min-width: 900px)" },

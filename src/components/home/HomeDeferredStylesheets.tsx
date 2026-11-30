@@ -2,6 +2,7 @@ import Script from "next/script";
 
 /** Below-the-fold / full legacy rules — not needed for hero LCP on mobile. */
 const DEFERRED_MOBILE_STYLES = [
+  "/styles/design-system.css",
   "/styles/style.css",
   "/styles/mobile-bundle.css",
   "/styles/testimonial-player.css",

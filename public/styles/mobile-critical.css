@@ -1,5 +1,17 @@
 /* Mobile above-the-fold — load synchronously; full rules in deferred style.css */
 
+#layout-mobile,
+.layout--mobile {
+  font-family: var(--font-inter, system-ui, "Segoe UI", sans-serif);
+  color: var(--text-body, #3f3f46);
+}
+
+#layout-mobile .m-hero__punch,
+#layout-mobile .m-hero__punch-top,
+#layout-mobile .m-hero__punch-bottom {
+  font-family: var(--font-plus-jakarta, system-ui, sans-serif);
+}
+
 .layout--desktop {
   display: none;
 }
@@ -232,13 +244,21 @@ html.page-v2 #layout-mobile .m-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 100%;
-  min-height: 60px;
+  min-height: 56px;
   padding: 16px 24px;
   border-radius: 8px;
+  border: 0;
   font-size: 17px;
   font-weight: 700;
   text-decoration: none;
+  text-align: center;
+  color: #fff;
+  background: var(--accent, #ff7343);
+  box-shadow:
+    0 12px 28px -8px rgba(255, 115, 67, 0.45),
+    0 4px 12px -4px rgba(255, 115, 67, 0.25);
 }
 
 .layout--mobile .m-logo {
