@@ -610,10 +610,13 @@ input {
   margin-bottom: 10px;
 }
 
-#layout-mobile .m-footer__brand img {
+#layout-mobile .m-footer__brand img,
+#layout-mobile .m-footer__brand .site-brand__img--full {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: auto;
+  max-width: min(280px, 90vw);
+  height: auto;
+  max-height: 56px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -720,6 +723,15 @@ input {
   line-height: 32px;
   letter-spacing: -0.6px;
   color: var(--color-text);
+}
+
+.layout--desktop .d-logo img {
+  display: block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .layout--desktop .d-hero {
@@ -5827,10 +5839,13 @@ button[type="submit"]:disabled {
   border-color: rgba(var(--color-primary-rgb), 0.35);
 }
 
-#layout-desktop .d-footer__logo {
+#layout-desktop .d-footer__logo .site-brand__img--full,
+#layout-desktop .d-footer__logo img {
   display: block;
-  width: 28px;
+  width: auto;
+  max-width: 320px;
   height: auto;
+  max-height: 60px;
 }
 
 /* =============================================================================
@@ -6291,6 +6306,35 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
 #layout-mobile .m-header.is-scrolled .m-logo {
   min-width: 0;
   flex: 1 1 auto;
+}
+
+/* Hero: dark full lockup; after scroll: light-header lockup + Enroll */
+#layout-mobile .m-logo__brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+#layout-mobile .m-header:not(.is-past-hero):not(.is-scrolled) .m-logo__brand--scrolled {
+  display: none;
+}
+
+#layout-mobile .m-header.is-past-hero .m-logo__brand--hero,
+#layout-mobile .m-header.is-scrolled .m-logo__brand--hero {
+  display: none;
+}
+
+#layout-mobile .m-header.is-past-hero .m-logo__brand--scrolled,
+#layout-mobile .m-header.is-scrolled .m-logo__brand--scrolled {
+  display: inline-flex;
+}
+
+#layout-mobile .m-header .m-logo .site-brand__img--full {
+  max-width: min(200px, 52vw);
+}
+
+#layout-mobile .m-header:not(.is-past-hero):not(.is-scrolled) .m-logo__brand--hero .site-brand__img--full {
+  max-width: min(210px, 55vw);
 }
 
 #layout-mobile .m-header.is-past-hero .m-logo__text,

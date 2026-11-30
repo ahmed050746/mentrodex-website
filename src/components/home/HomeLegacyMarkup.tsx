@@ -1,5 +1,7 @@
 /* Auto-generated from shopify-course/index.html — edit via scripts/convert-home-body.mjs */
+import { SiteBrand } from "@/components/SiteBrand";
 import { DesktopHeroFallbackPhoto } from "@/components/home/DesktopHeroFallbackPhoto";
+import { SITE_LOGO_HEADER, SITE_LOGO_HERO } from "@/lib/site-seo";
 import { LayoutGatedClient } from "@/components/LayoutGatedClient";
 import { LectureVideoSection } from "@/components/home/LectureVideoSection";
 import { TestimonialVideoSection } from "@/components/home/TestimonialVideoSection";
@@ -18,7 +20,20 @@ export default function HomeLegacyMarkup() {
             <header className="m-header">
               <div className="m-header__inner">
                 <a className="m-logo" href="/" aria-label="Mentrodex home">
-                  <span className="m-logo__text">Mentrodex</span>
+                  <span className="m-logo__brand m-logo__brand--hero">
+                    <SiteBrand
+                      height={34}
+                      src={SITE_LOGO_HERO}
+                      lockup={false}
+                    />
+                  </span>
+                  <span className="m-logo__brand m-logo__brand--scrolled">
+                    <SiteBrand
+                      height={34}
+                      src={SITE_LOGO_HEADER}
+                      lockup={false}
+                    />
+                  </span>
                 </a>
                 <div className="m-header__actions">
                   <a href="/portal" className="nav-login m-header__login">
@@ -349,13 +364,7 @@ export default function HomeLegacyMarkup() {
       
             <footer className="m-footer">
               <div className="m-footer__brand">
-                <img
-                  src="/img/logo white.png"
-                  alt="Mentrodex logo"
-                  width={28}
-                  height={28}
-                />
-                <span className="m-footer__name">Mentrodex</span>
+                <SiteBrand height={48} lockup={false} />
               </div>
               <p className="m-footer__legal">© 2026 Mentrodex. All rights reserved.</p>
             </footer>
@@ -368,7 +377,7 @@ export default function HomeLegacyMarkup() {
             <header className="d-header d-header--fallback">
               <div className="d-header__inner">
                 <a className="d-logo" href="/" aria-label="Mentrodex home">
-                  <span className="d-logo__text">Mentrodex</span>
+                  <SiteBrand height={44} lockup={false} />
                 </a>
                 <div className="d-header__actions">
                   <a href="/portal" className="nav-login d-header__login">
@@ -687,17 +696,7 @@ export default function HomeLegacyMarkup() {
       
           <footer className="d-footer">
             <div className="d-footer__brand">
-              <img
-                src="/img/logo white.png"
-                alt="Mentrodex logo"
-                width="28"
-                height="28"
-                className="d-footer__logo"
-                loading="lazy"
-                fetchPriority="low"
-                decoding="async"
-              />
-              <span className="d-footer__name">Mentrodex</span>
+              <SiteBrand height={52} lockup={false} className="d-footer__logo" />
             </div>
             <p className="d-footer__legal">© 2026 Mentrodex. All rights reserved.</p>
           </footer>

@@ -7,6 +7,7 @@ import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import {
   DEFAULT_OG_IMAGE,
   GOOGLE_SITE_VERIFICATION,
+  SITE_LOGO_MARK,
   HOME_DESCRIPTION,
   HOME_TITLE,
   OWNER_NAME,
@@ -55,7 +56,10 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
-  icons: { icon: "/img/logo-m.png" },
+  icons: {
+    icon: SITE_LOGO_MARK,
+    apple: SITE_LOGO_MARK,
+  },
   verification: {
     google:
       process.env.GOOGLE_SITE_VERIFICATION?.trim() || GOOGLE_SITE_VERIFICATION,

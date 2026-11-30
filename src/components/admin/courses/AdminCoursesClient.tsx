@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { SiteBrand } from "@/components/SiteBrand";
 import type { AdminStudentDto, ModuleWithLessonsDto } from "@/lib/portal/adminSerialize";
 import { CurriculumTab } from "./CurriculumTab";
 import { StudentsTab } from "./StudentsTab";
@@ -248,9 +249,9 @@ export function AdminCoursesClient() {
 function Wordmark() {
   return (
     <div>
-      <p className={styles.brand} aria-label="Mentrodex">
-        Mentrodex
-      </p>
+      <div aria-label="Mentrodex">
+        <SiteBrand height={36} />
+      </div>
       <p className={styles.subtitle}>Course manager</p>
     </div>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PortalModuleListItem } from "@/lib/portal/courseSnapshot";
 import { PortalBunnyPlayer } from "./PortalBunnyPlayer";
+import { SiteBrand } from "@/components/SiteBrand";
 import { PortalLogoutButton } from "./PortalLogoutButton";
 import { usePortalLessonProgress } from "./usePortalLessonProgress";
 import styles from "./portal.module.css";
@@ -124,9 +125,9 @@ export function PortalStudentCourse({
     <div className={styles.courseLayout}>
       <header className={styles.courseHeader}>
         <div className={styles.courseHeaderMain}>
-          <p className={styles.brand} aria-label="Mentrodex">
-            Mentrodex
-          </p>
+          <div aria-label="Mentrodex">
+            <SiteBrand height={36} />
+          </div>
           <p className={styles.courseWelcome}>
             Welcome, <strong>{name}</strong>
           </p>

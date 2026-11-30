@@ -14,6 +14,7 @@ import {
   META_EVENT_INITIATE_CHECKOUT,
   trackMetaEvent,
 } from "@/lib/metaTracking";
+import { SiteBrand } from "@/components/SiteBrand";
 
 type PayMethod = "bank" | "easy";
 
@@ -244,7 +245,12 @@ export default function PayPageClient() {
           <Link className="pay-topbar__back" href="/" aria-label="Back to home">
             Back
           </Link>
-          <h1 className="pay-topbar__title">Enroll Now</h1>
+          <div className="pay-topbar__brand">
+            <Link href="/" className="pay-topbar__logo-link" aria-label="Mentrodex home">
+              <SiteBrand height={34} />
+            </Link>
+            <h1 className="pay-topbar__title">Enroll Now</h1>
+          </div>
         </header>
 
         <nav className="pay-stepper" aria-label="Enrollment progress">

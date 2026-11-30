@@ -283,6 +283,27 @@ body.pay-page {
       justify-self: start;
     }
 
+    .pay-topbar__brand {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pay-topbar__logo-link {
+      display: inline-flex;
+      line-height: 0;
+      text-decoration: none;
+    }
+
+    .pay-topbar__logo {
+      display: block;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
     .pay-topbar__title {
       margin: 0;
       font-size: 17px;

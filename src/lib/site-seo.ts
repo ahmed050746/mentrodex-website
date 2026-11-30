@@ -15,6 +15,21 @@ export const INSTRUCTOR_EXPERIENCE = "5+ years";
 
 export const COURSE_PRICE_PKR = 4500;
 
+/** MD mark — favicon and compact UI. */
+export const SITE_LOGO_MARK = "/img/md-logo.png";
+
+/** Full wordmark + tagline (Markets & Mentorship). */
+export const SITE_LOGO_FULL = "/img/mentrodex-logo-full.png";
+
+/** Full lockup on dark mobile hero header (before scroll). */
+export const SITE_LOGO_HERO = "/img/mentrodex-logo-hero.png";
+
+/** Full lockup on light sticky header (after mobile hero scroll). */
+export const SITE_LOGO_HEADER = "/img/mentrodex-logo-header.png";
+
+/** @deprecated Prefer SITE_LOGO_MARK or SITE_LOGO_FULL. */
+export const SITE_LOGO = SITE_LOGO_MARK;
+
 export const DEFAULT_OG_IMAGE = "/img/hero-mentor.webp";
 
 export const HOME_TITLE =

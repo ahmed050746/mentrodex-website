@@ -1,6 +1,7 @@
 import {
   INSTRUCTOR_EXPERIENCE,
   OWNER_NAME,
+  SITE_LOGO_FULL,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site-seo";
@@ -21,6 +22,7 @@ const graph = [
     "@id": organizationId,
     name: SITE_NAME,
     url: SITE_URL,
+    logo: `${SITE_URL}${SITE_LOGO_FULL}`,
     description: "Shopify and e-commerce education and practical training.",
     areaServed: {
       "@type": "Country",

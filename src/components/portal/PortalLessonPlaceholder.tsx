@@ -1,3 +1,4 @@
+import { SiteBrand } from "@/components/SiteBrand";
 import { PortalLogoutButton } from "./PortalLogoutButton";
 import styles from "./portal.module.css";
 
@@ -11,7 +12,7 @@ export function PortalLessonPlaceholder({ displayName, lessonTitle }: Props) {
   return (
     <div className={styles.portalPage}>
       <div className={styles.placeholderPanel}>
-        <p className={styles.brand}>Mentrodex</p>
+        <SiteBrand height={40} />
         <h1>Welcome, {name}</h1>
         <p className={styles.lessonTitle}>{lessonTitle}</p>
         <p className={styles.muted}>

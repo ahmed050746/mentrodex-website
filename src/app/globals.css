@@ -7,6 +7,31 @@ body {
   font-family: var(--font-body);
 }
 
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.site-brand--lockup {
+  background: transparent;
+  border-radius: 10px;
+  padding: 0;
+}
+
+.site-brand__img {
+  display: block;
+  object-fit: contain;
+}
+
+.site-brand__img--mark {
+  border-radius: 6px;
+}
+
+.site-brand__img--full {
+  max-width: min(260px, 72vw);
+}
+
 .pay-page,
 body.pay-page {
   min-height: 100vh;

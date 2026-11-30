@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SiteBrand } from "@/components/SiteBrand";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { PortalLoginFallback } from "./PortalLoginFallback";
@@ -137,9 +138,9 @@ export function PortalLoginClient() {
       <Link className={styles.backLink} href="/" aria-label="Back to home">
         ← Back
       </Link>
-      <p className={styles.brand} aria-label="Mentrodex">
-        Mentrodex
-      </p>
+      <div className={styles.brandMark} aria-label="Mentrodex">
+        <SiteBrand height={40} />
+      </div>
       <p className={styles.brandSub}>Student portal</p>
       <div className={styles.card}>
         <h1 id="portal-signin-heading">Sign in</h1>
