@@ -153,12 +153,12 @@ export function TestimonialVideoSection({ layout }: Props) {
                   />
                 )}
                 {showInlinePlayChrome ? (
-                  <div
-                    className="play-button testi-vswitch__play"
-                    aria-hidden="true"
-                  >
-                    ▶
-                  </div>
+                  <span className="testi-vswitch__inline-play" aria-hidden="true">
+                    <span className="testi-vswitch__inline-play-btn">
+                      <span className="testi-vswitch__inline-play-icon">▶</span>
+                      <span className="testi-vswitch__inline-play-label">Play</span>
+                    </span>
+                  </span>
                 ) : null}
               </div>
 
