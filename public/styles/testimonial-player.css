@@ -43,6 +43,29 @@
   contain: layout style paint;
 }
 
+.testi-vswitch__media--idle {
+  cursor: pointer;
+}
+
+.testi-vswitch__media.is-playing {
+  cursor: default;
+}
+
+#layout-mobile .testi-vswitch__media .testi-vswitch__play {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary, var(--primary));
+  font-size: 20px;
+  text-shadow: none;
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
 .testi-vswitch__iframe {
   position: absolute;
   inset: 0;

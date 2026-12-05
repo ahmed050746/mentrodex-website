@@ -66,6 +66,16 @@ export function TestimonialVideoSection({ layout }: Props) {
     setModalOpen(false);
   }, []);
 
+  const canPlayInline = Boolean(
+    !isDesktop && active?.bunny && bunnyEmbedUrl(active.bunny),
+  );
+
+  const startInlinePlayer = useCallback(() => {
+    if (canPlayInline) setAutoplay(true);
+  }, [canPlayInline]);
+
+  const showInlinePlayChrome = canPlayInline && !autoplay;
+
   useEffect(() => {
     if (!modalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -97,8 +107,25 @@ export function TestimonialVideoSection({ layout }: Props) {
           {!isDesktop ? (
             <div className="testi-vswitch__player">
               <div
-                className="testi-vswitch__media"
+                className={`testi-vswitch__media${autoplay ? " is-playing" : ""}${showInlinePlayChrome ? " testi-vswitch__media--idle" : ""}`}
                 style={{ aspectRatio: "16 / 9" }}
+                role={showInlinePlayChrome ? "button" : undefined}
+                tabIndex={showInlinePlayChrome ? 0 : undefined}
+                aria-label={
+                  showInlinePlayChrome ? `Play ${active.title}` : undefined
+                }
+                onClick={() => {
+                  if (showInlinePlayChrome) startInlinePlayer();
+                }}
+                onKeyDown={(e) => {
+                  if (
+                    showInlinePlayChrome &&
+                    (e.key === "Enter" || e.key === " ")
+                  ) {
+                    e.preventDefault();
+                    startInlinePlayer();
+                  }
+                }}
               >
                 {inlineEmbedSrc ? (
                   <iframe
@@ -125,6 +152,14 @@ export function TestimonialVideoSection({ layout }: Props) {
                     aria-hidden="true"
                   />
                 )}
+                {showInlinePlayChrome ? (
+                  <div
+                    className="play-button testi-vswitch__play"
+                    aria-hidden="true"
+                  >
+                    ▶
+                  </div>
+                ) : null}
               </div>
 
               <div className={`${prefix}-testi__body testi-vswitch__body`}>
