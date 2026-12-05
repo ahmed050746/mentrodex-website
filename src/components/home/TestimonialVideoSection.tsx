@@ -29,7 +29,7 @@ export function TestimonialVideoSection({ layout }: Props) {
     return bunnyEmbedUrl(active.bunny, {
       autoplay: true,
       preload: true,
-      muted: true,
+      muted: false,
     });
   }, [active?.bunny, autoplay, isDesktop]);
 
