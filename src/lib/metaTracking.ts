@@ -11,6 +11,13 @@ export function resolveMetaTestEventCode(
   return fromEnv || undefined;
 }
 
+/** Meta Test Events code format — safe to embed in inline pixel init. */
+export function resolveMetaBrowserTestEventCode(): string | undefined {
+  const code = resolveMetaTestEventCode();
+  if (!code || !/^TEST[A-Za-z0-9]+$/.test(code)) return undefined;
+  return code;
+}
+
 export type MetaUserDataInput = {
   email?: string | null;
   phone?: string | null;

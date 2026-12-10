@@ -1,8 +1,16 @@
 import Script from "next/script";
-import { META_PIXEL_ID } from "@/lib/metaTracking";
+import {
+  META_PIXEL_ID,
+  resolveMetaBrowserTestEventCode,
+} from "@/lib/metaTracking";
 
 export function MetaPixel() {
   if (!META_PIXEL_ID) return null;
+
+  const testEventCode = resolveMetaBrowserTestEventCode();
+  const pixelInit = testEventCode
+    ? `fbq('init', '${META_PIXEL_ID}', {}, {testEventCode: '${testEventCode}'});`
+    : `fbq('init', '${META_PIXEL_ID}');`;
 
   return (
     <>
@@ -17,7 +25,7 @@ export function MetaPixel() {
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
           fbq('set', 'autoConfig', false, '${META_PIXEL_ID}');
-          fbq('init', '${META_PIXEL_ID}');
+          ${pixelInit}
         `}
       </Script>
       <noscript>
