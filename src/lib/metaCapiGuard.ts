@@ -2,6 +2,7 @@ const ALLOWED_META_EVENTS = new Set([
   "PageView",
   "Lead",
   "InitiateCheckout",
+  "EngagedVisit",
 ]);
 
 const MAX_EVENT_ID_LEN = 128;

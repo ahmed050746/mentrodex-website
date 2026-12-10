@@ -47,44 +47,67 @@ export function createMetaEventId(): string {
 /** Meta standard event name — exact PascalCase for deduplication with Events Manager. */
 export const META_EVENT_INITIATE_CHECKOUT = "InitiateCheckout" as const;
 
-const PAGE_VIEW_FBQ_POLL_MS = 150;
-const PAGE_VIEW_FBQ_MAX_WAIT_MS = 3000;
+/** Custom pixel event — once per engaged session (scroll or dwell). */
+export const META_EVENT_ENGAGED_VISIT = "EngagedVisit" as const;
 
-function fireBrowserMetaTrack(
+const FBQ_POLL_MS = 150;
+
+type FbqCommand = "track" | "trackCustom";
+
+type PendingFbqCall = {
+  command: FbqCommand;
+  eventName: string;
+  customData: Record<string, unknown>;
+  eventId: string;
+};
+
+const pendingFbqCalls: PendingFbqCall[] = [];
+let fbqFlushTimer: ReturnType<typeof setInterval> | null = null;
+
+function flushPendingFbqCalls(): void {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+
+  while (pendingFbqCalls.length > 0) {
+    const call = pendingFbqCalls.shift()!;
+    window.fbq(call.command, call.eventName, call.customData, {
+      eventID: call.eventId,
+    });
+  }
+
+  if (fbqFlushTimer !== null) {
+    window.clearInterval(fbqFlushTimer);
+    fbqFlushTimer = null;
+  }
+}
+
+function scheduleFbqFlush(): void {
+  if (fbqFlushTimer !== null) return;
+  fbqFlushTimer = window.setInterval(flushPendingFbqCalls, FBQ_POLL_MS);
+}
+
+function fireBrowserMeta(
+  command: FbqCommand,
   eventName: string,
   customData: Record<string, unknown>,
   eventId: string,
 ): void {
   if (typeof window === "undefined") return;
 
-  const fire = () => {
-    window.fbq?.("track", eventName, customData, { eventID: eventId });
-  };
-
   if (typeof window.fbq === "function") {
-    fire();
+    window.fbq(command, eventName, customData, { eventID: eventId });
     return;
   }
 
-  if (eventName !== "PageView") return;
-
-  const started = Date.now();
-  const timer = window.setInterval(() => {
-    if (typeof window.fbq === "function") {
-      window.clearInterval(timer);
-      fire();
-    } else if (Date.now() - started >= PAGE_VIEW_FBQ_MAX_WAIT_MS) {
-      window.clearInterval(timer);
-    }
-  }, PAGE_VIEW_FBQ_POLL_MS);
+  pendingFbqCalls.push({ command, eventName, customData, eventId });
+  scheduleFbqFlush();
 }
 
-export function trackMetaEvent(
+function sendMetaEventToServer(
   eventName: string,
-  options: MetaTrackOptions = {},
-): string {
-  const eventId = options.eventId ?? createMetaEventId();
-  const customData = options.customData ?? {};
+  eventId: string,
+  options: MetaTrackOptions,
+  customData: Record<string, unknown>,
+): void {
   const eventSourceUrl =
     options.eventSourceUrl ??
     (typeof window !== "undefined" ? window.location.href : undefined);
@@ -102,8 +125,6 @@ export function trackMetaEvent(
     payload.test_event_code = testEventCode;
   }
 
-  fireBrowserMetaTrack(eventName, customData, eventId);
-
   void fetch("/api/meta", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -112,6 +133,30 @@ export function trackMetaEvent(
   }).catch(() => {
     // CAPI is best-effort; browser pixel already fired in the same handler turn.
   });
+}
+
+export function trackMetaEvent(
+  eventName: string,
+  options: MetaTrackOptions = {},
+): string {
+  const eventId = options.eventId ?? createMetaEventId();
+  const customData = options.customData ?? {};
+
+  fireBrowserMeta("track", eventName, customData, eventId);
+  sendMetaEventToServer(eventName, eventId, options, customData);
+
+  return eventId;
+}
+
+export function trackMetaCustomEvent(
+  eventName: string,
+  options: MetaTrackOptions = {},
+): string {
+  const eventId = options.eventId ?? createMetaEventId();
+  const customData = options.customData ?? {};
+
+  fireBrowserMeta("trackCustom", eventName, customData, eventId);
+  sendMetaEventToServer(eventName, eventId, options, customData);
 
   return eventId;
 }

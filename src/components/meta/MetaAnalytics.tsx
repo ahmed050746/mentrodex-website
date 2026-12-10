@@ -2,12 +2,33 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { createMetaEventId, trackMetaEvent } from "@/lib/metaTracking";
+import {
+  META_EVENT_ENGAGED_VISIT,
+  createMetaEventId,
+  trackMetaCustomEvent,
+  trackMetaEvent,
+} from "@/lib/metaTracking";
 
 const WA_NUMBER = "923293412618";
+const ENGAGED_VISIT_DWELL_MS = 10_000;
 
 /** Survives Strict Mode remount so PageView is not sent twice with different event_ids. */
 let lastPageViewUrlModule: string | null = null;
+
+/** Survives Strict Mode remount so EngagedVisit fires once per URL. */
+let lastEngagedVisitUrlModule: string | null = null;
+
+function scrollPastHalfViewport(): boolean {
+  const doc = document.documentElement;
+  const scrollHeight = Math.max(
+    doc.scrollHeight,
+    doc.offsetHeight,
+    document.body.scrollHeight,
+  );
+  const maxScroll = scrollHeight - window.innerHeight;
+  if (maxScroll <= 0) return false;
+  return window.scrollY / maxScroll >= 0.5;
+}
 
 function openWhatsApp(text: string) {
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -32,14 +53,45 @@ export function MetaAnalytics() {
     lastPageViewUrlModule = eventSourceUrl;
 
     const eventId = createMetaEventId();
-    const sendPageView = () => {
-      void trackMetaEvent("PageView", { eventId, eventSourceUrl });
+    void trackMetaEvent("PageView", { eventId, eventSourceUrl });
+  }, [pathname, searchParams]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const eventSourceUrl = window.location.href;
+    if (lastEngagedVisitUrlModule === eventSourceUrl) return;
+
+    let fired = false;
+    let dwellTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const teardown = () => {
+      if (dwellTimer !== undefined) window.clearTimeout(dwellTimer);
+      window.removeEventListener("scroll", onScroll);
     };
-    if (typeof requestIdleCallback === "function") {
-      requestIdleCallback(sendPageView, { timeout: 3000 });
-    } else {
-      window.setTimeout(sendPageView, 1500);
-    }
+
+    const fireEngagedVisit = (trigger: "time" | "scroll") => {
+      if (fired) return;
+      fired = true;
+      lastEngagedVisitUrlModule = eventSourceUrl;
+      const eventId = createMetaEventId();
+      trackMetaCustomEvent(META_EVENT_ENGAGED_VISIT, {
+        eventId,
+        eventSourceUrl,
+        customData: { engagement_trigger: trigger },
+      });
+      teardown();
+    };
+
+    const onScroll = () => {
+      if (scrollPastHalfViewport()) fireEngagedVisit("scroll");
+    };
+
+    dwellTimer = window.setTimeout(() => fireEngagedVisit("time"), ENGAGED_VISIT_DWELL_MS);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return teardown;
   }, [pathname, searchParams]);
 
   useEffect(() => {
