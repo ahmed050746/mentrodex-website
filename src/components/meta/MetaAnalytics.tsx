@@ -63,7 +63,7 @@ export function MetaAnalytics() {
     if (lastEngagedVisitUrlModule === eventSourceUrl) return;
 
     let fired = false;
-    let dwellTimer: ReturnType<typeof setTimeout> | undefined;
+    let dwellTimer: number | undefined;
 
     const teardown = () => {
       if (dwellTimer !== undefined) window.clearTimeout(dwellTimer);

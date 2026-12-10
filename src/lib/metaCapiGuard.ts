@@ -29,9 +29,14 @@ function allowedHosts(): Set<string> {
   return hosts;
 }
 
+function metaTestEventsEnabled(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_META_TEST_EVENT_CODE?.trim());
+}
+
 function hostAllowed(host: string, allowed: Set<string>): boolean {
   if (allowed.has(host)) return true;
-  if (process.env.VERCEL && host.endsWith(".vercel.app")) return true;
+  // Preview deploys: allow *.vercel.app only when events go to Meta Test Events.
+  if (metaTestEventsEnabled() && host.endsWith(".vercel.app")) return true;
   return false;
 }
 

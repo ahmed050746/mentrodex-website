@@ -62,7 +62,7 @@ type PendingFbqCall = {
 };
 
 const pendingFbqCalls: PendingFbqCall[] = [];
-let fbqFlushTimer: ReturnType<typeof setInterval> | null = null;
+let fbqFlushTimer: number | null = null;
 
 function flushPendingFbqCalls(): void {
   if (typeof window === "undefined" || typeof window.fbq !== "function") return;
