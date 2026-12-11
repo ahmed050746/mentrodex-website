@@ -72,7 +72,7 @@ export default function HomeLegacyMarkup() {
                         >
                           <span className="m-hero__deal-head">
                             <span className="m-hero__refund m-hero__refund--deal-top" aria-label="3 day refund policy">
-                              3-day refund policy
+                              3-Days Refund Policy
                             </span>
                             <span className="m-hero__deal-price" aria-label="Course fee Rs 4,500">
                               <span className="m-hero__deal-price-cur">Rs</span>
@@ -102,10 +102,30 @@ export default function HomeLegacyMarkup() {
                     </h1>
                   </div>
                 </div>
+                <span className="m-hero__scroll-fade" aria-hidden="true" />
+                <a className="m-hero__scroll-cue" href="#m-main" aria-label="Scroll down for more">
+                  <span className="m-hero__scroll-cue-track" aria-hidden="true">
+                    <span className="m-hero__scroll-cue-thumb" />
+                  </span>
+                  <svg
+                    className="m-hero__scroll-cue-chev"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </a>
               </section>
             </div>
       
-            <main className="m-main">
+            <main className="m-main" id="m-main">
               
               <LayoutGatedClient layout="mobile">
                 <TestimonialVideoSection layout="mobile" />
