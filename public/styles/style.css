@@ -6592,10 +6592,19 @@ button[type="submit"]:disabled {
 
 /* Break out of .m-shell column so hero canvas matches full-bleed fixed header */
 #layout-mobile .m-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
+  min-height: 80vh;
+  min-height: 80dvh;
+  height: 80vh;
+  height: 80dvh;
+  padding: 0;
 }
 
 #layout-mobile .m-header,
@@ -7040,9 +7049,11 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
 }
 
 #layout-mobile .m-hero {
+  flex: 1 1 0;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
   justify-content: flex-end;
-  min-height: 75vh;
-  min-height: 75dvh;
   padding: 0 0 10px;
 }
 
@@ -7182,6 +7193,10 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
   max-width: 100%;
   margin: 0;
   gap: 6px;
+}
+
+#layout-mobile .m-hero__content {
+  padding-bottom: 0;
 }
 
 :is(#layout-mobile, #layout-desktop) .m-hero__eyebrow {

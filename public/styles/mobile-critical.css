@@ -47,15 +47,18 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  align-items: stretch;
+  box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   background: var(--m-hero-canvas);
-  min-height: 75vh;
-  min-height: 75dvh;
-  padding: 0 0 10px;
+  min-height: 80vh;
+  min-height: 80dvh;
+  height: 80vh;
+  height: 80dvh;
+  padding: 0;
 }
 
 #layout-mobile .m-header,
@@ -148,11 +151,16 @@ html.page-v2 #layout-mobile .m-header {
 
 #layout-mobile .m-hero {
   position: relative;
+  flex: 1 1 0;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
   overflow: hidden;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  box-sizing: border-box;
   background: #07070b;
   padding: 0 0 10px;
 }
@@ -202,6 +210,7 @@ html.page-v2 #layout-mobile .m-header {
   align-items: stretch;
   text-align: left;
   gap: 10px;
+  padding-bottom: 0;
 }
 
 #layout-mobile .m-hero__title {

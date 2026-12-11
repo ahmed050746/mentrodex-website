@@ -214,7 +214,7 @@ a:not([class]) {
     align-items: flex-start;
     text-align: left;
     gap: 14px;
-    padding-bottom: 24px;
+    padding-bottom: 0;
     margin-bottom: 0;
   }
 
