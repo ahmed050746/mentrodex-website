@@ -27,7 +27,7 @@ export const TESTIMONIAL_VIDEOS: TestimonialVideoItem[] = [
     bunny: "bunny:786982/c30beb52-036a-43d6-94a9-b90108ad2a45",
     thumbnail:
       "https://vz-40eaeb89-41e.b-cdn.net/c30beb52-036a-43d6-94a9-b90108ad2a45/thumbnail_1d2838b4.jpg",
-    name: "Student Name",
+    name: "Nimra",
     role: "Course / City",
     quote: "Add a short student review here.",
   },
@@ -37,7 +37,7 @@ export const TESTIMONIAL_VIDEOS: TestimonialVideoItem[] = [
     bunny: "bunny:786982/3be219b1-35a9-4ddd-9d14-5fb8aea8dba4",
     thumbnail:
       "https://vz-40eaeb89-41e.b-cdn.net/3be219b1-35a9-4ddd-9d14-5fb8aea8dba4/thumbnail_5439cae9.jpg",
-    name: "Student Name",
+    name: "Hamiz",
     role: "Course / City",
     quote: "Add a short student review here.",
   },
@@ -47,7 +47,7 @@ export const TESTIMONIAL_VIDEOS: TestimonialVideoItem[] = [
     bunny: "bunny:786982/5f8ee15c-968a-47b0-8a00-991b0216deb2",
     thumbnail:
       "https://vz-40eaeb89-41e.b-cdn.net/5f8ee15c-968a-47b0-8a00-991b0216deb2/thumbnail_d554c419.jpg",
-    name: "Student Name",
+    name: "Hasan",
     role: "Course / City",
     quote: "Add a short student review here.",
   },

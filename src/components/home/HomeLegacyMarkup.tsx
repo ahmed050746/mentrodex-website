@@ -65,10 +65,29 @@ export default function HomeLegacyMarkup() {
                 <div className="m-hero__inner">
                   <div className="m-hero__content">
                     <h1 id="m-hero-title" className="m-hero__title">
-                      <span className="m-hero__lead" data-shine="Don't just build a store,">Don't just build a store,</span>
+                      <span className="m-hero__lead">
+                        Job ke saath apna{" "}
+                        <span className="m-hero__lead-accent">online business</span> shuru
+                        karo.
+                      </span>
                       <span className="m-hero__punch">
-                        <span className="m-hero__punch-top">Learn to</span>
-                        <span className="m-hero__punch-bottom"><span className="m-hero__mark"><span className="m-seek__sr">Drive Sales</span><span aria-hidden="true"><span className="m-seek__ch">D</span><span className="m-seek__ch">r</span><span className="m-seek__ch">i</span><span className="m-seek__ch">v</span><span className="m-seek__ch">e</span><span className="m-seek__ch m-seek__ch--gap"></span><span className="m-seek__ch">S</span><span className="m-seek__ch">a</span><span className="m-seek__ch">l</span><span className="m-seek__ch">e</span><span className="m-seek__ch">s</span></span></span></span>
+                        <span
+                          className="m-hero__deal"
+                          aria-label="Fee Rs 4,500 after discount. Includes recorded course and weekly live Q and A."
+                        >
+                          <span className="m-hero__price-meta">
+                            <s className="m-hero__price-was">Rs 6,900</s>
+                            <span className="m-hero__price-off">Save Rs 2,400</span>
+                          </span>
+                          <span className="m-hero__price">
+                            <span className="m-hero__price-cur">Rs</span>
+                            <span className="m-hero__price-amt">4,500</span>
+                          </span>
+                          <ul className="m-hero__offer-list">
+                            <li>Recorded course</li>
+                            <li>Weekly live Q&amp;A</li>
+                          </ul>
+                        </span>
                       </span>
                     </h1>
                     <a className="m-hero__cta" href="/pay">Enroll Now</a>
@@ -341,10 +360,10 @@ export default function HomeLegacyMarkup() {
                     <div className="price__top">
                       <span className="price__badge">Limited-time discount</span>
                       <div className="price__amounts">
-                        <p className="price__old"><span className="sr-only">Original price</span><s>Rs 6,900</s></p>
+                        <p className="price__old" aria-label="Original price Rs 6,900"><s>Rs 6,900</s></p>
                         <span className="price__off">35% OFF</span>
                       </div>
-                      <p className="price__now"><span className="sr-only">Discount price</span><span className="price__cur">Rs</span>4,500</p>
+                      <p className="price__now" aria-label="Discount price Rs 4,500"><span className="price__cur">Rs</span>4,500</p>
                       <p className="price__save">You save Rs 2,400</p>
                     </div>
       
@@ -412,11 +431,13 @@ export default function HomeLegacyMarkup() {
                 <div className="d-hero-fallback__copy">
                   <h1 id="d-hero-fallback-title" className="d-hero-fallback__title">
                     <span className="d-hero-fallback__lead">
-                      Don&apos;t just build a store,
+                      Job ke saath apna online business shuru karo.
                     </span>
                     <span className="d-hero-fallback__headline">
-                      Learn to{" "}
-                      <span className="d-hero-fallback__accent">Drive Sales</span>
+                      <span className="d-hero-fallback__accent">Rs 4,500,</span>
+                    </span>
+                    <span className="d-hero-fallback__offer">
+                      recorded course + weekly live Q&amp;A.
                     </span>
                   </h1>
                   <a
@@ -684,10 +705,10 @@ export default function HomeLegacyMarkup() {
                   <div className="price__top">
                     <span className="price__badge">Limited-time discount</span>
                     <div className="price__amounts">
-                      <p className="price__old"><span className="sr-only">Original price</span><s>Rs 6,900</s></p>
+                      <p className="price__old" aria-label="Original price Rs 6,900"><s>Rs 6,900</s></p>
                       <span className="price__off">35% OFF</span>
                     </div>
-                    <p className="price__now"><span className="sr-only">Discount price</span><span className="price__cur">Rs</span>4,500</p>
+                    <p className="price__now" aria-label="Discount price Rs 4,500"><span className="price__cur">Rs</span>4,500</p>
                     <p className="price__save">You save Rs 2,400</p>
                     <a href="/pay" className="d-btn d-btn--submit price__btn">Enroll Now — Rs 4,500</a>
                     <p className="price__note">Price returns to Rs 6,900 when the discount ends.</p>

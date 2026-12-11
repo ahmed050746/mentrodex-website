@@ -211,25 +211,24 @@ a:not([class]) {
   }
 
   #layout-mobile .m-hero__content {
-    align-items: center;
-    text-align: center;
-    gap: 4px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
     padding-bottom: 24px;
     margin-bottom: 0;
   }
 
   #layout-mobile .m-hero__title {
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
   }
 
   #layout-mobile .m-hero__punch {
-    align-items: center;
+    align-items: flex-start;
   }
 
-  #layout-mobile .m-hero__punch-top,
-  #layout-mobile .m-hero__punch-bottom {
-    text-align: center;
+  #layout-mobile .m-hero__offer-list {
+    justify-content: flex-start;
   }
 
   #layout-mobile .m-hero__rule {
@@ -477,4 +476,16 @@ html.page-v2 #layout-mobile .price .price__btn.m-btn--submit {
 
 #layout-desktop .d-learn__item-desc {
   color: var(--text-body);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
