@@ -199,7 +199,7 @@ a:not([class]) {
 @media (max-width: 899px) {
   #layout-mobile .m-hero {
     justify-content: flex-end;
-    padding-bottom: 28px !important;
+    padding-bottom: 4px !important;
   }
 
   #layout-mobile .m-hero__inner {

@@ -162,7 +162,7 @@ html.page-v2 #layout-mobile .m-header {
   justify-content: flex-end;
   box-sizing: border-box;
   background: #07070b;
-  padding: 0 0 10px;
+  padding: 0;
 }
 
 #layout-mobile .m-hero__decor {
@@ -387,7 +387,7 @@ html.page-v2 #layout-mobile .m-header {
 
 #layout-mobile .m-hero__deal-cta {
   display: block;
-  padding: 8px 14px 12px;
+  padding: 6px 14px 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 

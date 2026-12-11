@@ -3167,7 +3167,7 @@ button[type="submit"]:disabled {
 
 #layout-mobile .m-hero__deal-cta {
   display: block;
-  padding: 8px 14px 12px;
+  padding: 6px 14px 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -7054,7 +7054,7 @@ html.page-v2 #layout-mobile .m-header.is-scrolled,
   width: 100%;
   min-height: 0;
   justify-content: flex-end;
-  padding: 0 0 10px;
+  padding: 0;
 }
 
 #layout-mobile .m-hero__scroll-fade {
