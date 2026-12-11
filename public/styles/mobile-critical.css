@@ -199,18 +199,19 @@ html.page-v2 #layout-mobile .m-header {
 #layout-mobile .m-hero__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   text-align: left;
-  gap: 14px;
+  gap: 10px;
 }
 
 #layout-mobile .m-hero__title {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: stretch;
+  gap: 0;
   margin: 0;
-  max-width: min(100%, 22rem);
+  width: 100%;
+  max-width: 100%;
 }
 
 #layout-mobile .m-hero__eyebrow {
@@ -253,11 +254,34 @@ html.page-v2 #layout-mobile .m-header {
   width: 100%;
   margin: 0;
   padding: 0 0 14px;
-  font-size: clamp(16px, 4.4vw, 19px);
+  font-size: clamp(18px, 4.8vw, 21px);
   font-weight: 600;
   line-height: 1.42;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.94);
+  text-wrap: pretty;
+}
+
+#layout-mobile .m-hero__punch:has(.m-hero__deal) {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+#layout-mobile .m-hero__deal .m-hero__lead {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+  font-size: clamp(17px, 4.6vw, 20px);
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.95);
   text-wrap: pretty;
 }
 
@@ -270,44 +294,151 @@ html.page-v2 #layout-mobile .m-header {
   -webkit-text-fill-color: transparent;
 }
 
-#layout-mobile .m-hero__punch {
-  display: block;
-  width: 100%;
-  color: #fff;
-}
-
 #layout-mobile .m-hero__deal {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: stretch;
+  gap: 0;
   width: 100%;
-  padding: 14px 16px 12px 18px;
-  border-radius: 20px;
+  padding: 0;
+  border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.05) 55%,
-    rgba(91, 82, 225, 0.12) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
+  background: rgba(10, 10, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
 }
 
 #layout-mobile .m-hero__deal::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 3px;
-  border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, #8b7cff 0%, #ff7343 100%);
+  display: none;
+}
+
+#layout-mobile .m-hero__deal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 8px 11px;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 197, 94, 0.16) 0%,
+    rgba(34, 197, 94, 0.05) 100%
+  );
+  border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+}
+
+#layout-mobile .m-hero__deal-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1em;
+  flex: none;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+#layout-mobile .m-hero__deal-price-cur {
+  font-size: 0.52em;
+  font-weight: 700;
+  color: #ecfdf5;
+  opacity: 0.95;
+}
+
+#layout-mobile .m-hero__deal-price-amt {
+  font-size: 1em;
+  background: linear-gradient(168deg, #fff 8%, #ebe6ff 55%, #ffbc94 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+#layout-mobile .m-hero__refund--deal-top {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#layout-mobile .m-hero__deal-body {
+  display: block;
+  padding: 12px 14px 11px;
+}
+
+#layout-mobile .m-hero__deal-foot {
+  display: block;
+  padding: 10px 14px 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#layout-mobile .m-hero__deal-cta {
+  display: block;
+  padding: 8px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#layout-mobile .m-hero__deal .m-hero__cta {
+  margin: 0 !important;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+}
+
+#layout-mobile .m-hero__refund {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: rgba(187, 247, 208, 0.95);
+}
+
+#layout-mobile .m-hero__refund::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(134, 239, 172, 0.35);
+}
+
+#layout-mobile .m-hero__refund--deal-top {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none !important;
+  color: rgba(236, 253, 245, 0.95);
+  gap: 8px;
+}
+
+#layout-mobile .m-hero__refund--deal-top::before {
+  width: 15px;
+  height: 15px;
+  font-size: 8px;
+  font-weight: 800;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(134, 239, 172, 0.32);
 }
 
 #layout-mobile .m-hero__price-meta {
@@ -337,12 +468,21 @@ html.page-v2 #layout-mobile .m-header {
   border: 1px solid rgba(134, 239, 172, 0.4);
 }
 
+#layout-mobile .m-hero__price-foot {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
 #layout-mobile .m-hero__price {
   display: inline-flex;
   align-items: baseline;
   gap: 0.12em;
-  margin-top: 2px;
-  font-size: clamp(42px, 12.5vw, 54px);
+  margin: 0;
+  font-size: clamp(34px, 10vw, 42px);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -369,30 +509,46 @@ html.page-v2 #layout-mobile .m-header {
   filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.38));
 }
 
-#layout-mobile .m-hero__offer-list {
+#layout-mobile .m-hero__deal-foot .m-hero__offer-list,
+#layout-mobile .m-hero__deal .m-hero__offer-list {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
+  border: none;
 }
 
-#layout-mobile .m-hero__offer-list li {
-  padding: 5px 10px;
+#layout-mobile .m-hero__deal .m-hero__offer-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(7, 7, 11, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-#layout-mobile .m-hero__offer-list li::before {
+#layout-mobile .m-hero__deal .m-hero__offer-list li::before {
   content: "✓";
-  margin-right: 5px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 8px;
   font-weight: 800;
-  color: #b8adff;
+  color: #c4b8ff;
+  background: rgba(139, 124, 255, 0.22);
 }
 
 #layout-mobile .m-hero__mark {
@@ -411,8 +567,8 @@ html.page-v2 #layout-mobile .m-header {
   justify-content: center;
   box-sizing: border-box;
   width: 100%;
-  min-height: 56px;
-  padding: 16px 24px;
+  min-height: 60px;
+  padding: 14px 20px;
   border-radius: 8px;
   border: 0;
   font-size: 17px;
@@ -424,6 +580,42 @@ html.page-v2 #layout-mobile .m-header {
   box-shadow:
     0 12px 28px -8px rgba(255, 115, 67, 0.45),
     0 4px 12px -4px rgba(255, 115, 67, 0.25);
+}
+
+#layout-mobile .m-hero__cta-stack {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  line-height: 1.2;
+}
+
+#layout-mobile .m-hero__cta-label {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#layout-mobile .m-hero__cta-sep {
+  flex: none;
+  width: 1px;
+  height: 1.25em;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+#layout-mobile .m-hero__cta-price {
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-variant-numeric: tabular-nums;
 }
 
 .layout--mobile .m-logo {
@@ -471,4 +663,14 @@ html.page-v2 #layout-mobile .m-header {
   width: auto !important;
   max-width: min(240px, 62vw);
   object-fit: contain;
+}
+
+#layout-mobile .m-hero__title:has(.m-hero__deal) {
+  font-size: 1rem !important;
+}
+
+#layout-mobile .m-hero__deal .m-hero__refund {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
 }

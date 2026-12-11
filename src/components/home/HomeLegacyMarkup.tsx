@@ -65,32 +65,41 @@ export default function HomeLegacyMarkup() {
                 <div className="m-hero__inner">
                   <div className="m-hero__content">
                     <h1 id="m-hero-title" className="m-hero__title">
-                      <span className="m-hero__lead">
-                        Job ke saath apna{" "}
-                        <span className="m-hero__lead-accent">online business</span> shuru
-                        karo.
-                      </span>
                       <span className="m-hero__punch">
                         <span
                           className="m-hero__deal"
-                          aria-label="Fee Rs 4,500 after discount. Includes recorded course and weekly live Q and A."
+                          aria-label="Job ke saath apna online business shuru karo. Fee Rs 4,500. Three day refund policy. Includes recorded course and weekly live Q and A."
                         >
-                          <span className="m-hero__price-meta">
-                            <s className="m-hero__price-was">Rs 6,900</s>
-                            <span className="m-hero__price-off">Save Rs 2,400</span>
+                          <span className="m-hero__deal-head">
+                            <span className="m-hero__refund m-hero__refund--deal-top" aria-label="3 day refund policy">
+                              3-day refund policy
+                            </span>
+                            <span className="m-hero__deal-price" aria-label="Course fee Rs 4,500">
+                              <span className="m-hero__deal-price-cur">Rs</span>
+                              <span className="m-hero__deal-price-amt">4,500</span>
+                            </span>
                           </span>
-                          <span className="m-hero__price">
-                            <span className="m-hero__price-cur">Rs</span>
-                            <span className="m-hero__price-amt">4,500</span>
+                          <span className="m-hero__deal-body">
+                            <span className="m-hero__lead">
+                              Job ke saath apna{" "}
+                              <span className="m-hero__lead-accent">online business</span> shuru
+                              karo.
+                            </span>
                           </span>
-                          <ul className="m-hero__offer-list">
-                            <li>Recorded course</li>
-                            <li>Weekly live Q&amp;A</li>
-                          </ul>
+                          <span className="m-hero__deal-foot">
+                            <ul className="m-hero__offer-list">
+                              <li>Recorded course</li>
+                              <li>Weekly live Q&amp;A</li>
+                            </ul>
+                          </span>
+                          <span className="m-hero__deal-cta">
+                            <a className="m-hero__cta" href="/pay">
+                              Enroll Now
+                            </a>
+                          </span>
                         </span>
                       </span>
                     </h1>
-                    <a className="m-hero__cta" href="/pay">Enroll Now</a>
                   </div>
                 </div>
               </section>
@@ -249,15 +258,6 @@ export default function HomeLegacyMarkup() {
                       <div>
                         <p className="m-diff__item-title">Learn directly from your mentor</p>
                         <p className="m-diff__item-text">Benefit from 16+ years of business and IT experience.</p>
-                      </div>
-                    </li>
-                    <li className="m-diff__item">
-                      <span className="m-diff__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
-                      </span>
-                      <div>
-                        <p className="m-diff__item-title">US-based education and training</p>
-                        <p className="m-diff__item-text">Learn from international education and professional experience.</p>
                       </div>
                     </li>
                     <li className="m-diff__item">
@@ -601,13 +601,6 @@ export default function HomeLegacyMarkup() {
                     </span>
                     <p className="d-diff__card-title">Learn directly from your mentor</p>
                     <p className="d-diff__card-text">Benefit from 16+ years of business and IT experience.</p>
-                  </li>
-                  <li className="d-diff__card">
-                    <span className="d-diff__icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
-                    </span>
-                    <p className="d-diff__card-title">US-based education and training</p>
-                    <p className="d-diff__card-text">Learn from international education and professional experience.</p>
                   </li>
                   <li className="d-diff__card">
                     <span className="d-diff__icon" aria-hidden="true">
